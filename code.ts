@@ -12,54 +12,72 @@ try {
 const diffData = {
   fileName: "components/Button.tsx",
   oldFileName: "components/Button.tsx",
-  additions: 3,
-  deletions: 2,
+  additions: 15,
+  deletions: 12,
   lines: [
     { type: "normal", lineOld: 26, lineNew: 26, content: "}) => {" },
-    { type: "normal", lineOld: 27, lineNew: 27, content: "  const [isPressed, setIsPressed] = React.useState(false);" },
-    { type: "normal", lineOld: 28, lineNew: 28, content: "" },
-    { type: "normal", lineOld: 29, lineNew: 29, content: "  const handleClick = React.useCallback((e: React.MouseEvent<HTMLButtonElement>) => {" },
-    { type: "removed", lineOld: 30, lineNew: null, content: "    if (disabled || loading) {" },
-    { type: "added", lineOld: null, lineNew: 30, content: "    if (disabled || loading) {" },
-    { type: "added", lineOld: null, lineNew: 31, content: "      e.stopPropagation();" },
-    { type: "normal", lineOld: 31, lineNew: 32, content: "      e.preventDefault();" },
-    { type: "normal", lineOld: 32, lineNew: 33, content: "      return;" },
-    { type: "normal", lineOld: 33, lineNew: 34, content: "    }" },
-    { type: "normal", lineOld: 34, lineNew: 35, content: "    onClick?.(e);" },
-    { type: "normal", lineOld: 35, lineNew: 36, content: "  }, [disabled, loading, onClick]);" },
-    { type: "normal", lineOld: 36, lineNew: 37, content: "" },
-    { type: "normal", lineOld: 37, lineNew: 38, content: "  const handleMouseDown = () => setIsPressed(true);" },
-    { type: "normal", lineOld: 38, lineNew: 39, content: "  const handleMouseUp = () => setIsPressed(false);" },
-    { type: "normal", lineOld: 39, lineNew: 40, content: "  const handleMouseLeave = () => setIsPressed(false);" },
-    { type: "normal", lineOld: 40, lineNew: 41, content: "" },
-    { type: "normal", lineOld: 41, lineNew: 42, content: "  const baseStyles = 'inline-flex items-center justify-center font-medium rounded-md transition-colors focus:outline-none focus:ring-2 focus:ring-offset-2';" },
-    { type: "normal", lineOld: 42, lineNew: 43, content: "  " },
-    { type: "normal", lineOld: 43, lineNew: 44, content: "  const variantStyles = {" },
-    { type: "normal", lineOld: 44, lineNew: 45, content: "    primary: 'bg-blue-600 text-white hover:bg-blue-700 focus:ring-blue-500'," },
-    { type: "normal", lineOld: 45, lineNew: 46, content: "    secondary: 'bg-gray-200 text-gray-900 hover:bg-gray-300 focus:ring-gray-500'," },
-    { type: "normal", lineOld: 46, lineNew: 47, content: "    ghost: 'text-gray-700 hover:bg-gray-100 focus:ring-gray-500'" },
-    { type: "normal", lineOld: 47, lineNew: 48, content: "  };" },
-    { type: "normal", lineOld: 48, lineNew: 49, content: "  " },
-    { type: "normal", lineOld: 49, lineNew: 50, content: "  const sizeStyles = {" },
-    { type: "normal", lineOld: 50, lineNew: 51, content: "    small: 'px-3 py-1.5 text-sm'," },
-    { type: "normal", lineOld: 51, lineNew: 52, content: "    medium: 'px-4 py-2 text-base'," },
-    { type: "normal", lineOld: 52, lineNew: 53, content: "    large: 'px-6 py-3 text-lg'" },
-    { type: "normal", lineOld: 53, lineNew: 54, content: "  };" },
-    { type: "normal", lineOld: 54, lineNew: 55, content: "" },
-    { type: "normal", lineOld: 55, lineNew: 56, content: "  const buttonClasses = classNames(" },
-    { type: "normal", lineOld: 56, lineNew: 57, content: "    baseStyles," },
-    { type: "normal", lineOld: 57, lineNew: 58, content: "    variantStyles[variant]," },
-    { type: "normal", lineOld: 58, lineNew: 59, content: "    sizeStyles[size]," },
-    { type: "normal", lineOld: 59, lineNew: 60, content: "    fullWidth && 'w-full'," },
-    { type: "removed", lineOld: 60, lineNew: null, content: "    (disabled || loading) && 'opacity-50 cursor-not-allowed'," },
-    { type: "added", lineOld: null, lineNew: 61, content: "    (disabled || loading) && 'opacity-60 cursor-not-allowed'," },
-    { type: "normal", lineOld: 61, lineNew: 62, content: "    isPressed && 'transform scale-95'," },
-    { type: "normal", lineOld: 62, lineNew: 63, content: "    className" },
-    { type: "normal", lineOld: 63, lineNew: 64, content: "  );" },
-    { type: "normal", lineOld: 64, lineNew: 65, content: "" },
-    { type: "normal", lineOld: 65, lineNew: 66, content: "  return (" },
-    { type: "normal", lineOld: 66, lineNew: 67, content: "    <button" },
-    { type: "normal", lineOld: 67, lineNew: 68, content: "      className={buttonClasses}" }
+    { type: "removed", lineOld: 27, lineNew: null, content: "  const [isPressed, setIsPressed] = React.useState(false);" },
+    { type: "added", lineOld: null, lineNew: 27, content: "  const [isPressed, setPressed] = React.useState(false);" },
+    { type: "removed", lineOld: 28, lineNew: null, content: "  const [isHovered, setIsHovered] = React.useState(false);" },
+    { type: "added", lineOld: null, lineNew: 28, content: "  const [isHovered, setHovered] = React.useState(false);" },
+    { type: "normal", lineOld: 29, lineNew: 29, content: "" },
+    { type: "normal", lineOld: 30, lineNew: 30, content: "  const handleClick = React.useCallback((e: React.MouseEvent<HTMLButtonElement>) => {" },
+    { type: "removed", lineOld: 31, lineNew: null, content: "    if (disabled || loading) {" },
+    { type: "added", lineOld: null, lineNew: 31, content: "    if (disabled || loading) {" },
+    { type: "added", lineOld: null, lineNew: 32, content: "      e.stopPropagation();" },
+    { type: "normal", lineOld: 32, lineNew: 33, content: "      e.preventDefault();" },
+    { type: "normal", lineOld: 33, lineNew: 34, content: "      return;" },
+    { type: "normal", lineOld: 34, lineNew: 35, content: "    }" },
+    { type: "removed", lineOld: 35, lineNew: null, content: "    onClick?.(e);" },
+    { type: "added", lineOld: null, lineNew: 36, content: "    if (onClick) onClick(e);" },
+    { type: "normal", lineOld: 36, lineNew: 37, content: "  }, [disabled, loading, onClick]);" },
+    { type: "normal", lineOld: 37, lineNew: 38, content: "" },
+    { type: "removed", lineOld: 38, lineNew: null, content: "  const handleMouseDown = () => setIsPressed(true);" },
+    { type: "removed", lineOld: 39, lineNew: null, content: "  const handleMouseUp = () => setIsPressed(false);" },
+    { type: "removed", lineOld: 40, lineNew: null, content: "  const handleMouseLeave = () => setIsPressed(false);" },
+    { type: "added", lineOld: null, lineNew: 39, content: "  const handleMouseDown = () => setPressed(true);" },
+    { type: "added", lineOld: null, lineNew: 40, content: "  const handleMouseUp = () => setPressed(false);" },
+    { type: "added", lineOld: null, lineNew: 41, content: "  const handleMouseEnter = () => setHovered(true);" },
+    { type: "added", lineOld: null, lineNew: 42, content: "  const handleMouseLeave = () => {" },
+    { type: "added", lineOld: null, lineNew: 43, content: "    setPressed(false);" },
+    { type: "added", lineOld: null, lineNew: 44, content: "    setHovered(false);" },
+    { type: "added", lineOld: null, lineNew: 45, content: "  };" },
+    { type: "normal", lineOld: 41, lineNew: 46, content: "" },
+    { type: "removed", lineOld: 42, lineNew: null, content: "  const baseStyles = 'inline-flex items-center justify-center font-medium rounded-md transition-colors focus:outline-none focus:ring-2 focus:ring-offset-2';" },
+    { type: "added", lineOld: null, lineNew: 47, content: "  const baseStyles = 'inline-flex items-center justify-center font-semibold rounded-lg transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-offset-2';" },
+    { type: "normal", lineOld: 43, lineNew: 48, content: "  " },
+    { type: "normal", lineOld: 44, lineNew: 49, content: "  const variantStyles = {" },
+    { type: "removed", lineOld: 45, lineNew: null, content: "    primary: 'bg-blue-600 text-white hover:bg-blue-700 focus:ring-blue-500'," },
+    { type: "removed", lineOld: 46, lineNew: null, content: "    secondary: 'bg-gray-200 text-gray-900 hover:bg-gray-300 focus:ring-gray-500'," },
+    { type: "added", lineOld: null, lineNew: 50, content: "    primary: 'bg-blue-600 text-white hover:bg-blue-700 active:bg-blue-800 focus:ring-blue-500'," },
+    { type: "added", lineOld: null, lineNew: 51, content: "    secondary: 'bg-gray-200 text-gray-900 hover:bg-gray-300 active:bg-gray-400 focus:ring-gray-500'," },
+    { type: "normal", lineOld: 47, lineNew: 52, content: "    ghost: 'text-gray-700 hover:bg-gray-100 focus:ring-gray-500'" },
+    { type: "normal", lineOld: 48, lineNew: 53, content: "  };" },
+    { type: "normal", lineOld: 49, lineNew: 54, content: "  " },
+    { type: "normal", lineOld: 50, lineNew: 55, content: "  const sizeStyles = {" },
+    { type: "removed", lineOld: 51, lineNew: null, content: "    small: 'px-3 py-1.5 text-sm'," },
+    { type: "removed", lineOld: 52, lineNew: null, content: "    medium: 'px-4 py-2 text-base'," },
+    { type: "removed", lineOld: 53, lineNew: null, content: "    large: 'px-6 py-3 text-lg'" },
+    { type: "added", lineOld: null, lineNew: 56, content: "    small: 'px-3 py-1.5 text-xs'," },
+    { type: "added", lineOld: null, lineNew: 57, content: "    medium: 'px-4 py-2 text-sm'," },
+    { type: "added", lineOld: null, lineNew: 58, content: "    large: 'px-6 py-3 text-base'" },
+    { type: "normal", lineOld: 54, lineNew: 59, content: "  };" },
+    { type: "normal", lineOld: 55, lineNew: 60, content: "" },
+    { type: "normal", lineOld: 56, lineNew: 61, content: "  const buttonClasses = classNames(" },
+    { type: "normal", lineOld: 57, lineNew: 62, content: "    baseStyles," },
+    { type: "normal", lineOld: 58, lineNew: 63, content: "    variantStyles[variant]," },
+    { type: "normal", lineOld: 59, lineNew: 64, content: "    sizeStyles[size]," },
+    { type: "normal", lineOld: 60, lineNew: 65, content: "    fullWidth && 'w-full'," },
+    { type: "removed", lineOld: 61, lineNew: null, content: "    (disabled || loading) && 'opacity-50 cursor-not-allowed'," },
+    { type: "added", lineOld: null, lineNew: 66, content: "    (disabled || loading) && 'opacity-60 cursor-not-allowed pointer-events-none'," },
+    { type: "removed", lineOld: 62, lineNew: null, content: "    isPressed && 'transform scale-95'," },
+    { type: "added", lineOld: null, lineNew: 67, content: "    isPressed && 'transform scale-98'," },
+    { type: "normal", lineOld: 63, lineNew: 68, content: "    className" },
+    { type: "normal", lineOld: 64, lineNew: 69, content: "  );" },
+    { type: "normal", lineOld: 65, lineNew: 70, content: "" },
+    { type: "normal", lineOld: 66, lineNew: 71, content: "  return (" },
+    { type: "normal", lineOld: 67, lineNew: 72, content: "    <button" },
+    { type: "normal", lineOld: 68, lineNew: 73, content: "      className={buttonClasses}" }
   ]
 };
 
@@ -229,6 +247,8 @@ async function generateUnifiedDiff() {
     gutter.name = 'Gutter';
     gutter.resize(100, 20);
     gutter.layoutMode = 'HORIZONTAL';
+    gutter.primaryAxisSizingMode = 'FIXED';
+    gutter.counterAxisSizingMode = 'FIXED';
     gutter.fills = [{ type: 'SOLID', color: colors.gutterBg, opacity: 0.5 }];
     lineFrame.appendChild(gutter);
 
@@ -279,6 +299,8 @@ async function generateUnifiedDiff() {
     codeContainer.layoutMode = 'HORIZONTAL';
     codeContainer.layoutAlign = 'STRETCH';
     codeContainer.layoutGrow = 1;
+    codeContainer.primaryAxisSizingMode = 'FIXED';
+    codeContainer.counterAxisSizingMode = 'FIXED';
     codeContainer.fills = [];
     
     // Add indentation
@@ -613,6 +635,8 @@ async function generateSplitDiff() {
     gutter.name = 'Gutter';
     gutter.resize(50, 20);
     gutter.layoutMode = 'HORIZONTAL';
+    gutter.primaryAxisSizingMode = 'FIXED';
+    gutter.counterAxisSizingMode = 'FIXED';
     gutter.fills = [{ type: 'SOLID', color: colors.gutterBg }];
     gutter.primaryAxisAlignItems = 'CENTER';
     gutter.counterAxisAlignItems = 'CENTER';
@@ -654,8 +678,8 @@ async function generateSplitDiff() {
     codeContainer.layoutMode = 'HORIZONTAL';
     codeContainer.layoutAlign = 'STRETCH';
     codeContainer.layoutGrow = 1;
-    codeContainer.primaryAxisSizingMode = 'AUTO';
-    codeContainer.counterAxisSizingMode = 'AUTO';
+    codeContainer.primaryAxisSizingMode = 'FIXED';
+    codeContainer.counterAxisSizingMode = 'FIXED';
     codeContainer.fills = [];
 
     // Add indentation
