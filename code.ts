@@ -15,31 +15,6 @@ const diffData = {
   additions: 3,
   deletions: 2,
   lines: [
-    { type: "normal", lineOld: 1, lineNew: 1, content: "import React from 'react';" },
-    { type: "normal", lineOld: 2, lineNew: 2, content: "import { ButtonProps } from './types';" },
-    { type: "normal", lineOld: 3, lineNew: 3, content: "import './Button.css';" },
-    { type: "normal", lineOld: 4, lineNew: 4, content: "import { classNames } from '../utils/classnames';" },
-    { type: "normal", lineOld: 5, lineNew: 5, content: "" },
-    { type: "normal", lineOld: 6, lineNew: 6, content: "interface ButtonComponentProps extends ButtonProps {" },
-    { type: "normal", lineOld: 7, lineNew: 7, content: "  variant?: 'primary' | 'secondary' | 'ghost';" },
-    { type: "normal", lineOld: 8, lineNew: 8, content: "  size?: 'small' | 'medium' | 'large';" },
-    { type: "normal", lineOld: 9, lineNew: 9, content: "  disabled?: boolean;" },
-    { type: "normal", lineOld: 10, lineNew: 10, content: "  loading?: boolean;" },
-    { type: "normal", lineOld: 11, lineNew: 11, content: "  icon?: React.ReactNode;" },
-    { type: "normal", lineOld: 12, lineNew: 12, content: "  fullWidth?: boolean;" },
-    { type: "normal", lineOld: 13, lineNew: 13, content: "}" },
-    { type: "normal", lineOld: 14, lineNew: 14, content: "" },
-    { type: "normal", lineOld: 15, lineNew: 15, content: "const Button: React.FC<ButtonComponentProps> = ({" },
-    { type: "normal", lineOld: 16, lineNew: 16, content: "  children," },
-    { type: "normal", lineOld: 17, lineNew: 17, content: "  onClick," },
-    { type: "normal", lineOld: 18, lineNew: 18, content: "  variant = 'primary'," },
-    { type: "normal", lineOld: 19, lineNew: 19, content: "  size = 'medium'," },
-    { type: "normal", lineOld: 20, lineNew: 20, content: "  disabled = false," },
-    { type: "normal", lineOld: 21, lineNew: 21, content: "  loading = false," },
-    { type: "normal", lineOld: 22, lineNew: 22, content: "  icon," },
-    { type: "normal", lineOld: 23, lineNew: 23, content: "  fullWidth = false," },
-    { type: "normal", lineOld: 24, lineNew: 24, content: "  className," },
-    { type: "normal", lineOld: 25, lineNew: 25, content: "  ...rest" },
     { type: "normal", lineOld: 26, lineNew: 26, content: "}) => {" },
     { type: "normal", lineOld: 27, lineNew: 27, content: "  const [isPressed, setIsPressed] = React.useState(false);" },
     { type: "normal", lineOld: 28, lineNew: 28, content: "" },
@@ -84,32 +59,7 @@ const diffData = {
     { type: "normal", lineOld: 64, lineNew: 65, content: "" },
     { type: "normal", lineOld: 65, lineNew: 66, content: "  return (" },
     { type: "normal", lineOld: 66, lineNew: 67, content: "    <button" },
-    { type: "normal", lineOld: 67, lineNew: 68, content: "      className={buttonClasses}" },
-    { type: "normal", lineOld: 68, lineNew: 69, content: "      onClick={handleClick}" },
-    { type: "normal", lineOld: 69, lineNew: 70, content: "      disabled={disabled || loading}" },
-    { type: "normal", lineOld: 70, lineNew: 71, content: "      onMouseDown={handleMouseDown}" },
-    { type: "normal", lineOld: 71, lineNew: 72, content: "      onMouseUp={handleMouseUp}" },
-    { type: "normal", lineOld: 72, lineNew: 73, content: "      onMouseLeave={handleMouseLeave}" },
-    { type: "normal", lineOld: 73, lineNew: 74, content: "      {...rest}" },
-    { type: "normal", lineOld: 74, lineNew: 75, content: "    >" },
-    { type: "normal", lineOld: 75, lineNew: 76, content: "      {loading ? (" },
-    { type: "normal", lineOld: 76, lineNew: 77, content: "        <span className=\"mr-2\">" },
-    { type: "normal", lineOld: 77, lineNew: 78, content: "          <LoadingSpinner size={size} />" },
-    { type: "normal", lineOld: 78, lineNew: 79, content: "        </span>" },
-    { type: "normal", lineOld: 79, lineNew: 80, content: "      ) : (" },
-    { type: "normal", lineOld: 80, lineNew: 81, content: "        <>" },
-    { type: "normal", lineOld: 81, lineNew: 82, content: "          {icon && <span className=\"mr-2\">{icon}</span>}" },
-    { type: "normal", lineOld: 82, lineNew: 83, content: "          {children}" },
-    { type: "normal", lineOld: 83, lineNew: 84, content: "        </>" },
-    { type: "normal", lineOld: 84, lineNew: 85, content: "      )}" },
-    { type: "normal", lineOld: 85, lineNew: 86, content: "    </button>" },
-    { type: "normal", lineOld: 86, lineNew: 87, content: "  );" },
-    { type: "normal", lineOld: 87, lineNew: 88, content: "};" },
-    { type: "normal", lineOld: 88, lineNew: 89, content: "" },
-    { type: "normal", lineOld: 89, lineNew: 90, content: "Button.displayName = 'Button';" },
-    { type: "normal", lineOld: 90, lineNew: 91, content: "" },
-    { type: "normal", lineOld: 91, lineNew: 92, content: "export default Button;" },
-    { type: "normal", lineOld: 92, lineNew: 93, content: "export type { ButtonComponentProps };" }
+    { type: "normal", lineOld: 67, lineNew: 68, content: "      className={buttonClasses}" }
   ]
 };
 
@@ -704,14 +654,17 @@ async function generateSplitDiff() {
     codeContainer.layoutMode = 'HORIZONTAL';
     codeContainer.layoutAlign = 'STRETCH';
     codeContainer.layoutGrow = 1;
+    codeContainer.primaryAxisSizingMode = 'AUTO';
+    codeContainer.counterAxisSizingMode = 'AUTO';
     codeContainer.fills = [];
-    
+
     // Add indentation
     const indentText = figma.createText();
     indentText.characters = '  ';
     indentText.fontSize = 12;
     indentText.fontName = { family: fontFamily, style: "Regular" };
     indentText.fills = [{ type: 'SOLID', color: colors.normalText }];
+    indentText.layoutGrow = 0;
     codeContainer.appendChild(indentText);
     
     // Apply syntax highlighting
@@ -721,11 +674,12 @@ async function generateSplitDiff() {
       tokenText.characters = token.value;
       tokenText.fontSize = 12;
       tokenText.fontName = { family: fontFamily, style: "Regular" };
-      
+
       // Always use syntax colors regardless of line type
       const tokenColor = getTokenColor(token.type, colors);
-      
+
       tokenText.fills = [{ type: 'SOLID', color: tokenColor }];
+      tokenText.layoutGrow = 0;
       codeContainer.appendChild(tokenText);
     });
     

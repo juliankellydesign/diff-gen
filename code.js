@@ -21,167 +21,104 @@ catch (error) {
 const diffData = {
     fileName: "components/Button.tsx",
     oldFileName: "components/Button.tsx",
-    additions: 86,
-    deletions: 42,
+    additions: 3,
+    deletions: 2,
     lines: [
         { type: "normal", lineOld: 1, lineNew: 1, content: "import React from 'react';" },
-        { type: "removed", lineOld: 2, lineNew: null, content: "import { ButtonProps } from './types';" },
-        { type: "removed", lineOld: 3, lineNew: null, content: "import './Button.css';" },
-        { type: "added", lineOld: null, lineNew: 2, content: "import { ButtonProps, ButtonVariant } from './types';" },
-        { type: "added", lineOld: null, lineNew: 3, content: "import { useTheme } from '../hooks/useTheme';" },
-        { type: "added", lineOld: null, lineNew: 4, content: "import { useTranslation } from 'react-i18next';" },
-        { type: "added", lineOld: null, lineNew: 5, content: "import { motion, AnimatePresence } from 'framer-motion';" },
-        { type: "added", lineOld: null, lineNew: 6, content: "import { cn } from '../utils/classnames';" },
-        { type: "normal", lineOld: 4, lineNew: 7, content: "" },
-        { type: "removed", lineOld: 5, lineNew: null, content: "// Simple button component" },
-        { type: "removed", lineOld: 6, lineNew: null, content: "const Button = ({ children, onClick, disabled = false }) => {" },
-        { type: "removed", lineOld: 7, lineNew: null, content: "  const handleClick = (e) => {" },
-        { type: "removed", lineOld: 8, lineNew: null, content: "    if (!disabled) {" },
-        { type: "removed", lineOld: 9, lineNew: null, content: "      onClick(e);" },
-        { type: "removed", lineOld: 10, lineNew: null, content: "    }" },
-        { type: "removed", lineOld: 11, lineNew: null, content: "  };" },
-        { type: "added", lineOld: null, lineNew: 8, content: "interface ExtendedButtonProps extends ButtonProps {" },
-        { type: "added", lineOld: null, lineNew: 9, content: "  variant?: ButtonVariant;" },
-        { type: "added", lineOld: null, lineNew: 10, content: "  size?: 'small' | 'medium' | 'large' | 'xlarge';" },
-        { type: "added", lineOld: null, lineNew: 11, content: "  disabled?: boolean;" },
-        { type: "added", lineOld: null, lineNew: 12, content: "  loading?: boolean;" },
-        { type: "added", lineOld: null, lineNew: 13, content: "  icon?: React.ReactNode;" },
-        { type: "added", lineOld: null, lineNew: 14, content: "  iconPosition?: 'left' | 'right';" },
-        { type: "added", lineOld: null, lineNew: 15, content: "  fullWidth?: boolean;" },
-        { type: "added", lineOld: null, lineNew: 16, content: "  tooltip?: string;" },
-        { type: "added", lineOld: null, lineNew: 17, content: "  ariaLabel?: string;" },
-        { type: "added", lineOld: null, lineNew: 18, content: "  className?: string;" },
-        { type: "added", lineOld: null, lineNew: 19, content: "  testId?: string;" },
-        { type: "added", lineOld: null, lineNew: 20, content: "}" },
-        { type: "normal", lineOld: 12, lineNew: 21, content: "" },
-        { type: "added", lineOld: null, lineNew: 22, content: "// Animation variants for button interactions" },
-        { type: "added", lineOld: null, lineNew: 23, content: "const buttonVariants = {" },
-        { type: "added", lineOld: null, lineNew: 24, content: "  hover: { scale: 1.02, transition: { duration: 0.2 } }," },
-        { type: "added", lineOld: null, lineNew: 25, content: "  tap: { scale: 0.98 }," },
-        { type: "added", lineOld: null, lineNew: 26, content: "  disabled: { opacity: 0.6, cursor: 'not-allowed' }" },
-        { type: "added", lineOld: null, lineNew: 27, content: "};" },
-        { type: "normal", lineOld: 13, lineNew: 28, content: "" },
-        { type: "removed", lineOld: 14, lineNew: null, content: "  return (" },
-        { type: "removed", lineOld: 15, lineNew: null, content: "    <button" },
-        { type: "removed", lineOld: 16, lineNew: null, content: "      className=\"btn\"" },
-        { type: "removed", lineOld: 17, lineNew: null, content: "      onClick={handleClick}" },
-        { type: "removed", lineOld: 18, lineNew: null, content: "      disabled={disabled}" },
-        { type: "removed", lineOld: 19, lineNew: null, content: "    >" },
-        { type: "removed", lineOld: 20, lineNew: null, content: "      {children}" },
-        { type: "removed", lineOld: 21, lineNew: null, content: "    </button>" },
-        { type: "removed", lineOld: 22, lineNew: null, content: "  );" },
-        { type: "removed", lineOld: 23, lineNew: null, content: "};" },
-        { type: "added", lineOld: null, lineNew: 29, content: "export const Button: React.FC<ExtendedButtonProps> = ({" },
-        { type: "added", lineOld: null, lineNew: 30, content: "  children," },
-        { type: "added", lineOld: null, lineNew: 31, content: "  onClick," },
-        { type: "added", lineOld: null, lineNew: 32, content: "  variant = 'primary'," },
-        { type: "added", lineOld: null, lineNew: 33, content: "  size = 'medium'," },
-        { type: "added", lineOld: null, lineNew: 34, content: "  disabled = false," },
-        { type: "added", lineOld: null, lineNew: 35, content: "  loading = false," },
-        { type: "added", lineOld: null, lineNew: 36, content: "  icon," },
-        { type: "added", lineOld: null, lineNew: 37, content: "  iconPosition = 'left'," },
-        { type: "added", lineOld: null, lineNew: 38, content: "  fullWidth = false," },
-        { type: "added", lineOld: null, lineNew: 39, content: "  tooltip," },
-        { type: "added", lineOld: null, lineNew: 40, content: "  ariaLabel," },
-        { type: "added", lineOld: null, lineNew: 41, content: "  className," },
-        { type: "added", lineOld: null, lineNew: 42, content: "  testId," },
-        { type: "added", lineOld: null, lineNew: 43, content: "  ...rest" },
-        { type: "added", lineOld: null, lineNew: 44, content: "}) => {" },
-        { type: "added", lineOld: null, lineNew: 45, content: "  const theme = useTheme();" },
-        { type: "added", lineOld: null, lineNew: 46, content: "  const { t } = useTranslation();" },
-        { type: "normal", lineOld: 24, lineNew: 47, content: "" },
-        { type: "removed", lineOld: 25, lineNew: null, content: "  const [isHovered, setIsHovered] = useState(false);" },
-        { type: "added", lineOld: null, lineNew: 48, content: "  const [isPressed, setIsPressed] = React.useState(false);" },
-        { type: "added", lineOld: null, lineNew: 49, content: "  const [showTooltip, setShowTooltip] = React.useState(false);" },
-        { type: "normal", lineOld: 26, lineNew: 50, content: "" },
-        { type: "added", lineOld: null, lineNew: 51, content: "  // Handle button click with analytics" },
-        { type: "added", lineOld: null, lineNew: 52, content: "  const handleClick = React.useCallback((e: React.MouseEvent<HTMLButtonElement>) => {" },
-        { type: "removed", lineOld: 27, lineNew: null, content: "  const handleClick = (e) => {" },
-        { type: "removed", lineOld: 28, lineNew: null, content: "    if (disabled) return;" },
-        { type: "added", lineOld: null, lineNew: 53, content: "    if (disabled || loading) {" },
-        { type: "added", lineOld: null, lineNew: 54, content: "      e.preventDefault();" },
-        { type: "added", lineOld: null, lineNew: 55, content: "      return;" },
-        { type: "added", lineOld: null, lineNew: 56, content: "    }" },
-        { type: "normal", lineOld: 29, lineNew: 57, content: "    " },
-        { type: "removed", lineOld: 30, lineNew: null, content: "    onClick(e);" },
-        { type: "added", lineOld: null, lineNew: 58, content: "    // Track analytics event" },
-        { type: "added", lineOld: null, lineNew: 59, content: "    trackEvent('button_click', { variant, size });" },
-        { type: "added", lineOld: null, lineNew: 60, content: "    onClick?.(e);" },
-        { type: "removed", lineOld: 31, lineNew: null, content: "  };" },
-        { type: "added", lineOld: null, lineNew: 61, content: "  }, [disabled, loading, onClick, variant, size]);" },
-        { type: "normal", lineOld: 32, lineNew: 62, content: "" },
-        { type: "removed", lineOld: 33, lineNew: null, content: "  const getClassName = () => {" },
-        { type: "removed", lineOld: 34, lineNew: null, content: "    return `btn ${disabled ? 'disabled' : ''}`;" },
-        { type: "removed", lineOld: 35, lineNew: null, content: "  };" },
-        { type: "added", lineOld: null, lineNew: 63, content: "  // Generate dynamic button styles based on props" },
-        { type: "added", lineOld: null, lineNew: 64, content: "  const getButtonStyles = React.useMemo(() => {" },
-        { type: "added", lineOld: null, lineNew: 65, content: "    const baseStyles = cn(" },
-        { type: "added", lineOld: null, lineNew: 66, content: "      'inline-flex items-center justify-center'," },
-        { type: "added", lineOld: null, lineNew: 67, content: "      'font-medium rounded-lg transition-all duration-200'," },
-        { type: "added", lineOld: null, lineNew: 68, content: "      'focus:outline-none focus:ring-2 focus:ring-offset-2'" },
-        { type: "added", lineOld: null, lineNew: 69, content: "    );" },
-        { type: "normal", lineOld: 36, lineNew: 70, content: "    " },
-        { type: "added", lineOld: null, lineNew: 71, content: "    const sizeStyles = {" },
-        { type: "added", lineOld: null, lineNew: 72, content: "      small: 'px-3 py-1.5 text-sm'," },
-        { type: "added", lineOld: null, lineNew: 73, content: "      medium: 'px-4 py-2 text-base'," },
-        { type: "added", lineOld: null, lineNew: 74, content: "      large: 'px-6 py-3 text-lg'," },
-        { type: "added", lineOld: null, lineNew: 75, content: "      xlarge: 'px-8 py-4 text-xl'" },
-        { type: "added", lineOld: null, lineNew: 76, content: "    };" },
-        { type: "normal", lineOld: 37, lineNew: 77, content: "" },
-        { type: "removed", lineOld: 38, lineNew: null, content: "    return classNames(baseStyles, sizeStyles, className);" },
-        { type: "added", lineOld: null, lineNew: 78, content: "    return cn(" },
-        { type: "added", lineOld: null, lineNew: 79, content: "      baseStyles," },
-        { type: "added", lineOld: null, lineNew: 80, content: "      sizeStyles[size]," },
-        { type: "added", lineOld: null, lineNew: 81, content: "      fullWidth && 'w-full'," },
-        { type: "added", lineOld: null, lineNew: 82, content: "      (disabled || loading) && 'opacity-60 cursor-not-allowed'," },
-        { type: "added", lineOld: null, lineNew: 83, content: "      className" },
-        { type: "added", lineOld: null, lineNew: 84, content: "    );" },
-        { type: "added", lineOld: null, lineNew: 85, content: "  }, [size, fullWidth, disabled, loading, className]);" },
-        { type: "normal", lineOld: 39, lineNew: 86, content: "" },
-        { type: "removed", lineOld: 40, lineNew: null, content: "  return (" },
-        { type: "removed", lineOld: 41, lineNew: null, content: "    <button" },
-        { type: "removed", lineOld: 42, lineNew: null, content: "      className={getClassName()}" },
-        { type: "added", lineOld: null, lineNew: 87, content: "  return (" },
-        { type: "added", lineOld: null, lineNew: 88, content: "    <AnimatePresence mode=\"wait\">" },
-        { type: "added", lineOld: null, lineNew: 89, content: "      <motion.button" },
-        { type: "added", lineOld: null, lineNew: 90, content: "        className={getButtonStyles}" },
-        { type: "added", lineOld: null, lineNew: 91, content: "        onClick={handleClick}" },
-        { type: "removed", lineOld: 43, lineNew: null, content: "      onClick={handleClick}" },
-        { type: "removed", lineOld: 44, lineNew: null, content: "      disabled={disabled}" },
-        { type: "added", lineOld: null, lineNew: 92, content: "        disabled={disabled || loading}" },
-        { type: "added", lineOld: null, lineNew: 93, content: "        aria-label={ariaLabel}" },
-        { type: "added", lineOld: null, lineNew: 94, content: "        data-testid={testId}" },
-        { type: "added", lineOld: null, lineNew: 95, content: "        title={tooltip}" },
-        { type: "added", lineOld: null, lineNew: 96, content: "        whileHover={!disabled && !loading ? buttonVariants.hover : undefined}" },
-        { type: "added", lineOld: null, lineNew: 97, content: "        whileTap={!disabled && !loading ? buttonVariants.tap : undefined}" },
-        { type: "added", lineOld: null, lineNew: 98, content: "        {...rest}" },
-        { type: "removed", lineOld: 45, lineNew: null, content: "    >" },
-        { type: "added", lineOld: null, lineNew: 99, content: "      >" },
-        { type: "added", lineOld: null, lineNew: 100, content: "        {loading ? (" },
-        { type: "added", lineOld: null, lineNew: 101, content: "          <LoadingSpinner size={size} />" },
-        { type: "added", lineOld: null, lineNew: 102, content: "        ) : (" },
-        { type: "added", lineOld: null, lineNew: 103, content: "          <>" },
-        { type: "added", lineOld: null, lineNew: 104, content: "            {icon && iconPosition === 'left' && (" },
-        { type: "added", lineOld: null, lineNew: 105, content: "              <span className=\"mr-2\">{icon}</span>" },
-        { type: "added", lineOld: null, lineNew: 106, content: "            )}" },
-        { type: "removed", lineOld: 46, lineNew: null, content: "      {children}" },
-        { type: "added", lineOld: null, lineNew: 107, content: "            {children}" },
-        { type: "added", lineOld: null, lineNew: 108, content: "            {icon && iconPosition === 'right' && (" },
-        { type: "added", lineOld: null, lineNew: 109, content: "              <span className=\"ml-2\">{icon}</span>" },
-        { type: "added", lineOld: null, lineNew: 110, content: "            )}" },
-        { type: "added", lineOld: null, lineNew: 111, content: "          </>" },
-        { type: "added", lineOld: null, lineNew: 112, content: "        )}" },
-        { type: "removed", lineOld: 47, lineNew: null, content: "    </button>" },
-        { type: "added", lineOld: null, lineNew: 113, content: "      </motion.button>" },
-        { type: "added", lineOld: null, lineNew: 114, content: "    </AnimatePresence>" },
-        { type: "normal", lineOld: 48, lineNew: 115, content: "  );" },
-        { type: "normal", lineOld: 49, lineNew: 116, content: "};" },
-        { type: "normal", lineOld: 50, lineNew: 117, content: "" },
-        { type: "removed", lineOld: 51, lineNew: null, content: "export default Button;" },
-        { type: "added", lineOld: null, lineNew: 118, content: "Button.displayName = 'Button';" },
-        { type: "added", lineOld: null, lineNew: 119, content: "" },
-        { type: "added", lineOld: null, lineNew: 120, content: "export { Button };" },
-        { type: "added", lineOld: null, lineNew: 121, content: "export type { ExtendedButtonProps as ButtonProps };" }
+        { type: "normal", lineOld: 2, lineNew: 2, content: "import { ButtonProps } from './types';" },
+        { type: "normal", lineOld: 3, lineNew: 3, content: "import './Button.css';" },
+        { type: "normal", lineOld: 4, lineNew: 4, content: "import { classNames } from '../utils/classnames';" },
+        { type: "normal", lineOld: 5, lineNew: 5, content: "" },
+        { type: "normal", lineOld: 6, lineNew: 6, content: "interface ButtonComponentProps extends ButtonProps {" },
+        { type: "normal", lineOld: 7, lineNew: 7, content: "  variant?: 'primary' | 'secondary' | 'ghost';" },
+        { type: "normal", lineOld: 8, lineNew: 8, content: "  size?: 'small' | 'medium' | 'large';" },
+        { type: "normal", lineOld: 9, lineNew: 9, content: "  disabled?: boolean;" },
+        { type: "normal", lineOld: 10, lineNew: 10, content: "  loading?: boolean;" },
+        { type: "normal", lineOld: 11, lineNew: 11, content: "  icon?: React.ReactNode;" },
+        { type: "normal", lineOld: 12, lineNew: 12, content: "  fullWidth?: boolean;" },
+        { type: "normal", lineOld: 13, lineNew: 13, content: "}" },
+        { type: "normal", lineOld: 14, lineNew: 14, content: "" },
+        { type: "normal", lineOld: 15, lineNew: 15, content: "const Button: React.FC<ButtonComponentProps> = ({" },
+        { type: "normal", lineOld: 16, lineNew: 16, content: "  children," },
+        { type: "normal", lineOld: 17, lineNew: 17, content: "  onClick," },
+        { type: "normal", lineOld: 18, lineNew: 18, content: "  variant = 'primary'," },
+        { type: "normal", lineOld: 19, lineNew: 19, content: "  size = 'medium'," },
+        { type: "normal", lineOld: 20, lineNew: 20, content: "  disabled = false," },
+        { type: "normal", lineOld: 21, lineNew: 21, content: "  loading = false," },
+        { type: "normal", lineOld: 22, lineNew: 22, content: "  icon," },
+        { type: "normal", lineOld: 23, lineNew: 23, content: "  fullWidth = false," },
+        { type: "normal", lineOld: 24, lineNew: 24, content: "  className," },
+        { type: "normal", lineOld: 25, lineNew: 25, content: "  ...rest" },
+        { type: "normal", lineOld: 26, lineNew: 26, content: "}) => {" },
+        { type: "normal", lineOld: 27, lineNew: 27, content: "  const [isPressed, setIsPressed] = React.useState(false);" },
+        { type: "normal", lineOld: 28, lineNew: 28, content: "" },
+        { type: "normal", lineOld: 29, lineNew: 29, content: "  const handleClick = React.useCallback((e: React.MouseEvent<HTMLButtonElement>) => {" },
+        { type: "removed", lineOld: 30, lineNew: null, content: "    if (disabled || loading) {" },
+        { type: "added", lineOld: null, lineNew: 30, content: "    if (disabled || loading) {" },
+        { type: "added", lineOld: null, lineNew: 31, content: "      e.stopPropagation();" },
+        { type: "normal", lineOld: 31, lineNew: 32, content: "      e.preventDefault();" },
+        { type: "normal", lineOld: 32, lineNew: 33, content: "      return;" },
+        { type: "normal", lineOld: 33, lineNew: 34, content: "    }" },
+        { type: "normal", lineOld: 34, lineNew: 35, content: "    onClick?.(e);" },
+        { type: "normal", lineOld: 35, lineNew: 36, content: "  }, [disabled, loading, onClick]);" },
+        { type: "normal", lineOld: 36, lineNew: 37, content: "" },
+        { type: "normal", lineOld: 37, lineNew: 38, content: "  const handleMouseDown = () => setIsPressed(true);" },
+        { type: "normal", lineOld: 38, lineNew: 39, content: "  const handleMouseUp = () => setIsPressed(false);" },
+        { type: "normal", lineOld: 39, lineNew: 40, content: "  const handleMouseLeave = () => setIsPressed(false);" },
+        { type: "normal", lineOld: 40, lineNew: 41, content: "" },
+        { type: "normal", lineOld: 41, lineNew: 42, content: "  const baseStyles = 'inline-flex items-center justify-center font-medium rounded-md transition-colors focus:outline-none focus:ring-2 focus:ring-offset-2';" },
+        { type: "normal", lineOld: 42, lineNew: 43, content: "  " },
+        { type: "normal", lineOld: 43, lineNew: 44, content: "  const variantStyles = {" },
+        { type: "normal", lineOld: 44, lineNew: 45, content: "    primary: 'bg-blue-600 text-white hover:bg-blue-700 focus:ring-blue-500'," },
+        { type: "normal", lineOld: 45, lineNew: 46, content: "    secondary: 'bg-gray-200 text-gray-900 hover:bg-gray-300 focus:ring-gray-500'," },
+        { type: "normal", lineOld: 46, lineNew: 47, content: "    ghost: 'text-gray-700 hover:bg-gray-100 focus:ring-gray-500'" },
+        { type: "normal", lineOld: 47, lineNew: 48, content: "  };" },
+        { type: "normal", lineOld: 48, lineNew: 49, content: "  " },
+        { type: "normal", lineOld: 49, lineNew: 50, content: "  const sizeStyles = {" },
+        { type: "normal", lineOld: 50, lineNew: 51, content: "    small: 'px-3 py-1.5 text-sm'," },
+        { type: "normal", lineOld: 51, lineNew: 52, content: "    medium: 'px-4 py-2 text-base'," },
+        { type: "normal", lineOld: 52, lineNew: 53, content: "    large: 'px-6 py-3 text-lg'" },
+        { type: "normal", lineOld: 53, lineNew: 54, content: "  };" },
+        { type: "normal", lineOld: 54, lineNew: 55, content: "" },
+        { type: "normal", lineOld: 55, lineNew: 56, content: "  const buttonClasses = classNames(" },
+        { type: "normal", lineOld: 56, lineNew: 57, content: "    baseStyles," },
+        { type: "normal", lineOld: 57, lineNew: 58, content: "    variantStyles[variant]," },
+        { type: "normal", lineOld: 58, lineNew: 59, content: "    sizeStyles[size]," },
+        { type: "normal", lineOld: 59, lineNew: 60, content: "    fullWidth && 'w-full'," },
+        { type: "removed", lineOld: 60, lineNew: null, content: "    (disabled || loading) && 'opacity-50 cursor-not-allowed'," },
+        { type: "added", lineOld: null, lineNew: 61, content: "    (disabled || loading) && 'opacity-60 cursor-not-allowed'," },
+        { type: "normal", lineOld: 61, lineNew: 62, content: "    isPressed && 'transform scale-95'," },
+        { type: "normal", lineOld: 62, lineNew: 63, content: "    className" },
+        { type: "normal", lineOld: 63, lineNew: 64, content: "  );" },
+        { type: "normal", lineOld: 64, lineNew: 65, content: "" },
+        { type: "normal", lineOld: 65, lineNew: 66, content: "  return (" },
+        { type: "normal", lineOld: 66, lineNew: 67, content: "    <button" },
+        { type: "normal", lineOld: 67, lineNew: 68, content: "      className={buttonClasses}" },
+        { type: "normal", lineOld: 68, lineNew: 69, content: "      onClick={handleClick}" },
+        { type: "normal", lineOld: 69, lineNew: 70, content: "      disabled={disabled || loading}" },
+        { type: "normal", lineOld: 70, lineNew: 71, content: "      onMouseDown={handleMouseDown}" },
+        { type: "normal", lineOld: 71, lineNew: 72, content: "      onMouseUp={handleMouseUp}" },
+        { type: "normal", lineOld: 72, lineNew: 73, content: "      onMouseLeave={handleMouseLeave}" },
+        { type: "normal", lineOld: 73, lineNew: 74, content: "      {...rest}" },
+        { type: "normal", lineOld: 74, lineNew: 75, content: "    >" },
+        { type: "normal", lineOld: 75, lineNew: 76, content: "      {loading ? (" },
+        { type: "normal", lineOld: 76, lineNew: 77, content: "        <span className=\"mr-2\">" },
+        { type: "normal", lineOld: 77, lineNew: 78, content: "          <LoadingSpinner size={size} />" },
+        { type: "normal", lineOld: 78, lineNew: 79, content: "        </span>" },
+        { type: "normal", lineOld: 79, lineNew: 80, content: "      ) : (" },
+        { type: "normal", lineOld: 80, lineNew: 81, content: "        <>" },
+        { type: "normal", lineOld: 81, lineNew: 82, content: "          {icon && <span className=\"mr-2\">{icon}</span>}" },
+        { type: "normal", lineOld: 82, lineNew: 83, content: "          {children}" },
+        { type: "normal", lineOld: 83, lineNew: 84, content: "        </>" },
+        { type: "normal", lineOld: 84, lineNew: 85, content: "      )}" },
+        { type: "normal", lineOld: 85, lineNew: 86, content: "    </button>" },
+        { type: "normal", lineOld: 86, lineNew: 87, content: "  );" },
+        { type: "normal", lineOld: 87, lineNew: 88, content: "};" },
+        { type: "normal", lineOld: 88, lineNew: 89, content: "" },
+        { type: "normal", lineOld: 89, lineNew: 90, content: "Button.displayName = 'Button';" },
+        { type: "normal", lineOld: 90, lineNew: 91, content: "" },
+        { type: "normal", lineOld: 91, lineNew: 92, content: "export default Button;" },
+        { type: "normal", lineOld: 92, lineNew: 93, content: "export type { ButtonComponentProps };" }
     ]
 };
 // Set up message handler
@@ -382,8 +319,8 @@ function generateUnifiedDiff() {
                 const codeContainer = figma.createFrame();
                 codeContainer.name = 'Code';
                 codeContainer.layoutMode = 'HORIZONTAL';
-                codeContainer.x = 110;
-                codeContainer.resize(780, 20);
+                codeContainer.layoutAlign = 'STRETCH';
+                codeContainer.layoutGrow = 1;
                 codeContainer.fills = [];
                 // Add indentation
                 const indentText = figma.createText();
@@ -437,18 +374,19 @@ function generateSplitDiff() {
                 }
                 return undefined;
             }
-            // Colors for the diff, using existing styles if available
+            // Colors for the diff, using existing styles if available - matching GitHub's style
             const colors = {
-                background: findColorByName('Diff Background') || { r: 0.05, g: 0.066, b: 0.09 },
-                header: findColorByName('Diff Header') || { r: 0.086, g: 0.105, b: 0.133 },
+                background: findColorByName('Diff Background') || { r: 0.078, g: 0.082, b: 0.094 },
+                header: findColorByName('Diff Header') || { r: 0.094, g: 0.098, b: 0.114 },
                 lineNumber: findColorByName('Line Number') || { r: 0.431, g: 0.463, b: 0.506 },
                 normalText: findColorByName('Normal Text') || { r: 0.902, g: 0.929, b: 0.953 },
-                addedBg: findColorByName('Added Line Background') || { r: 0.122, g: 0.239, b: 0.122 },
-                addedText: findColorByName('Added Text') || { r: 0.494, g: 0.906, b: 0.529 },
-                removedBg: findColorByName('Removed Line Background') || { r: 0.239, g: 0.122, b: 0.122 },
+                addedBg: findColorByName('Added Line Background') || { r: 0.094, g: 0.184, b: 0.125 },
+                addedText: findColorByName('Added Text') || { r: 0.537, g: 0.894, b: 0.627 },
+                removedBg: findColorByName('Removed Line Background') || { r: 0.196, g: 0.102, b: 0.094 },
                 removedText: findColorByName('Removed Text') || { r: 1, g: 0.482, b: 0.447 },
-                gutterBg: findColorByName('Gutter Background') || { r: 0.004, g: 0.016, b: 0.047 },
-                divider: { r: 0.2, g: 0.22, b: 0.25 },
+                gutterBg: findColorByName('Gutter Background') || { r: 0.051, g: 0.055, b: 0.067 },
+                divider: { r: 0.176, g: 0.188, b: 0.208 },
+                collapseHeaderBg: { r: 0.169, g: 0.196, b: 0.235 },
                 // Syntax highlighting colors
                 keyword: findColorByName('keyword') || { r: 1, g: 0.482, b: 0.447 },
                 string: findColorByName('string') || { r: 0.647, g: 0.839, b: 1 },
@@ -470,45 +408,77 @@ function generateSplitDiff() {
             const viewportCenter = figma.viewport.center;
             frame.x = viewportCenter.x - 700; // Half of frame width
             frame.y = viewportCenter.y - 600; // Half of frame height
-            // Create header
-            const header = figma.createFrame();
-            header.name = 'Header';
-            header.resize(1400, 60);
-            header.fills = [{ type: 'SOLID', color: colors.header }];
-            header.layoutMode = 'HORIZONTAL';
-            header.primaryAxisAlignItems = 'CENTER';
-            header.paddingLeft = 20;
-            header.paddingRight = 20;
-            header.itemSpacing = 20;
-            frame.appendChild(header);
-            // Old file name in header
-            const oldFileName = figma.createText();
-            oldFileName.characters = diffData.oldFileName;
-            oldFileName.fontSize = 14;
-            oldFileName.fills = [{ type: 'SOLID', color: colors.removedText }];
-            oldFileName.fontName = { family: fontFamily, style: "Regular" };
-            header.appendChild(oldFileName);
-            // Separator
-            const separator = figma.createText();
-            separator.characters = '→';
-            separator.fontSize = 14;
-            separator.fills = [{ type: 'SOLID', color: colors.lineNumber }];
-            separator.fontName = { family: fontFamily, style: "Regular" };
-            header.appendChild(separator);
-            // New file name in header
-            const newFileName = figma.createText();
-            newFileName.characters = diffData.fileName;
-            newFileName.fontSize = 14;
-            newFileName.fills = [{ type: 'SOLID', color: colors.addedText }];
-            newFileName.fontName = { family: fontFamily, style: "Regular" };
-            header.appendChild(newFileName);
-            // Stats in header
-            const stats = figma.createText();
-            stats.characters = `+${diffData.additions} -${diffData.deletions}`;
-            stats.fontSize = 12;
-            stats.fills = [{ type: 'SOLID', color: colors.lineNumber }];
-            stats.fontName = { family: fontFamily, style: "Regular" };
-            header.appendChild(stats);
+            // Create header section with tabs
+            const headerSection = figma.createFrame();
+            headerSection.name = 'Header Section';
+            headerSection.resize(1400, 60);
+            headerSection.fills = [{ type: 'SOLID', color: colors.header }];
+            headerSection.layoutMode = 'VERTICAL';
+            frame.appendChild(headerSection);
+            // Top bar with file tabs
+            const topBar = figma.createFrame();
+            topBar.name = 'Top Bar';
+            topBar.resize(1400, 30);
+            topBar.fills = [];
+            topBar.layoutMode = 'HORIZONTAL';
+            topBar.primaryAxisAlignItems = 'CENTER';
+            topBar.paddingLeft = 12;
+            topBar.paddingRight = 12;
+            topBar.itemSpacing = 0;
+            headerSection.appendChild(topBar);
+            // File tab
+            const fileTab = figma.createFrame();
+            fileTab.name = 'File Tab';
+            fileTab.resize(280, 28);
+            fileTab.fills = [{ type: 'SOLID', color: colors.background }];
+            fileTab.cornerRadius = 6;
+            fileTab.layoutMode = 'HORIZONTAL';
+            fileTab.primaryAxisAlignItems = 'CENTER';
+            fileTab.paddingLeft = 12;
+            fileTab.paddingRight = 8;
+            fileTab.itemSpacing = 8;
+            topBar.appendChild(fileTab);
+            // Collapse arrow
+            const collapseArrow = figma.createText();
+            collapseArrow.characters = '⌄';
+            collapseArrow.fontSize = 12;
+            collapseArrow.fills = [{ type: 'SOLID', color: colors.lineNumber }];
+            collapseArrow.fontName = { family: fontFamily, style: "Regular" };
+            fileTab.appendChild(collapseArrow);
+            // File name
+            const fileNameText = figma.createText();
+            fileNameText.characters = diffData.fileName;
+            fileNameText.fontSize = 12;
+            fileNameText.fills = [{ type: 'SOLID', color: colors.normalText }];
+            fileNameText.fontName = { family: fontFamily, style: "Regular" };
+            fileTab.appendChild(fileNameText);
+            // Spacer
+            const spacer = figma.createFrame();
+            spacer.name = 'Spacer';
+            spacer.layoutGrow = 1;
+            spacer.fills = [];
+            topBar.appendChild(spacer);
+            // Stats badge
+            const statsBadge = figma.createFrame();
+            statsBadge.name = 'Stats';
+            statsBadge.resize(60, 20);
+            statsBadge.fills = [];
+            statsBadge.layoutMode = 'HORIZONTAL';
+            statsBadge.primaryAxisAlignItems = 'CENTER';
+            statsBadge.itemSpacing = 4;
+            topBar.appendChild(statsBadge);
+            const statsText = figma.createText();
+            statsText.characters = `+${diffData.additions} -${diffData.deletions}`;
+            statsText.fontSize = 11;
+            statsText.fills = [{ type: 'SOLID', color: colors.lineNumber }];
+            statsText.fontName = { family: fontFamily, style: "Regular" };
+            statsBadge.appendChild(statsText);
+            // Bottom divider line
+            const dividerLine = figma.createFrame();
+            dividerLine.name = 'Divider';
+            dividerLine.resize(1400, 1);
+            dividerLine.fills = [{ type: 'SOLID', color: colors.divider }];
+            headerSection.appendChild(dividerLine);
             // Create content area with two panels
             const content = figma.createFrame();
             content.name = 'Content';
@@ -538,9 +508,38 @@ function generateSplitDiff() {
             rightPanel.layoutMode = 'VERTICAL';
             rightPanel.fills = [{ type: 'SOLID', color: colors.background }];
             content.appendChild(rightPanel);
+            // Add collapse section headers to both panels
+            const leftCollapseHeader = figma.createFrame();
+            leftCollapseHeader.name = 'Left Collapse Header';
+            leftCollapseHeader.resize(699, 24);
+            leftCollapseHeader.fills = [{ type: 'SOLID', color: colors.collapseHeaderBg }];
+            leftCollapseHeader.layoutMode = 'HORIZONTAL';
+            leftCollapseHeader.primaryAxisAlignItems = 'CENTER';
+            leftCollapseHeader.paddingLeft = 12;
+            leftPanel.appendChild(leftCollapseHeader);
+            const leftCollapseText = figma.createText();
+            leftCollapseText.characters = '@@ -18,17 +18,17 @@ import {';
+            leftCollapseText.fontSize = 11;
+            leftCollapseText.fills = [{ type: 'SOLID', color: colors.lineNumber }];
+            leftCollapseText.fontName = { family: fontFamily, style: "Regular" };
+            leftCollapseHeader.appendChild(leftCollapseText);
+            const rightCollapseHeader = figma.createFrame();
+            rightCollapseHeader.name = 'Right Collapse Header';
+            rightCollapseHeader.resize(699, 24);
+            rightCollapseHeader.fills = [{ type: 'SOLID', color: colors.collapseHeaderBg }];
+            rightCollapseHeader.layoutMode = 'HORIZONTAL';
+            rightCollapseHeader.primaryAxisAlignItems = 'CENTER';
+            rightCollapseHeader.paddingLeft = 12;
+            rightPanel.appendChild(rightCollapseHeader);
+            const rightCollapseText = figma.createText();
+            rightCollapseText.characters = '@@ -18,17 +18,17 @@ import {';
+            rightCollapseText.fontSize = 11;
+            rightCollapseText.fills = [{ type: 'SOLID', color: colors.lineNumber }];
+            rightCollapseText.fontName = { family: fontFamily, style: "Regular" };
+            rightCollapseHeader.appendChild(rightCollapseText);
             // Process lines for split view
-            let leftLineNum = 1;
-            let rightLineNum = 1;
+            let leftLineNum = 18; // Start from line 18 to match screenshot
+            let rightLineNum = 18;
             diffData.lines.forEach((line, index) => {
                 // Left side (old code)
                 const leftLineFrame = figma.createFrame();
@@ -610,36 +609,37 @@ function generateSplitDiff() {
             function createGutter(lineNum, symbol, colors, fontFamily) {
                 const gutter = figma.createFrame();
                 gutter.name = 'Gutter';
-                gutter.resize(60, 20);
+                gutter.resize(50, 20);
                 gutter.layoutMode = 'HORIZONTAL';
-                gutter.fills = [{ type: 'SOLID', color: colors.gutterBg, opacity: 0.5 }];
+                gutter.fills = [{ type: 'SOLID', color: colors.gutterBg }];
+                gutter.primaryAxisAlignItems = 'CENTER';
+                gutter.counterAxisAlignItems = 'CENTER';
+                gutter.paddingLeft = 8;
+                gutter.paddingRight = 4;
                 // Line number
                 const lineNumText = figma.createText();
-                lineNumText.resize(35, 20);
                 lineNumText.characters = lineNum;
-                lineNumText.fontSize = 12;
+                lineNumText.fontSize = 11;
                 lineNumText.fills = [{ type: 'SOLID', color: colors.lineNumber }];
                 lineNumText.fontName = { family: fontFamily, style: "Regular" };
                 lineNumText.textAlignHorizontal = 'RIGHT';
-                lineNumText.x = 5;
                 gutter.appendChild(lineNumText);
-                // Symbol
-                const symbolText = figma.createText();
-                symbolText.resize(20, 20);
-                let symbolColor = colors.normalText;
-                if (symbol === '+') {
-                    symbolColor = colors.addedText;
+                // Symbol (only show for added/removed lines)
+                if (symbol === '+' || symbol === '-') {
+                    const symbolText = figma.createText();
+                    let symbolColor = colors.normalText;
+                    if (symbol === '+') {
+                        symbolColor = colors.addedText;
+                    }
+                    else if (symbol === '-') {
+                        symbolColor = colors.removedText;
+                    }
+                    symbolText.characters = symbol;
+                    symbolText.fills = [{ type: 'SOLID', color: symbolColor }];
+                    symbolText.fontSize = 11;
+                    symbolText.fontName = { family: fontFamily, style: "Regular" };
+                    gutter.appendChild(symbolText);
                 }
-                else if (symbol === '-') {
-                    symbolColor = colors.removedText;
-                }
-                symbolText.characters = symbol;
-                symbolText.fills = [{ type: 'SOLID', color: symbolColor }];
-                symbolText.fontSize = 12;
-                symbolText.fontName = { family: fontFamily, style: "Regular" };
-                symbolText.textAlignHorizontal = 'CENTER';
-                symbolText.x = 40;
-                gutter.appendChild(symbolText);
                 return gutter;
             }
             // Helper function to create code content
@@ -647,8 +647,10 @@ function generateSplitDiff() {
                 const codeContainer = figma.createFrame();
                 codeContainer.name = 'Code';
                 codeContainer.layoutMode = 'HORIZONTAL';
-                codeContainer.x = 65;
-                codeContainer.resize(629, 20);
+                codeContainer.layoutAlign = 'STRETCH';
+                codeContainer.layoutGrow = 1;
+                codeContainer.primaryAxisSizingMode = 'AUTO';
+                codeContainer.counterAxisSizingMode = 'AUTO';
                 codeContainer.fills = [];
                 // Add indentation
                 const indentText = figma.createText();
@@ -656,6 +658,7 @@ function generateSplitDiff() {
                 indentText.fontSize = 12;
                 indentText.fontName = { family: fontFamily, style: "Regular" };
                 indentText.fills = [{ type: 'SOLID', color: colors.normalText }];
+                indentText.layoutGrow = 0;
                 codeContainer.appendChild(indentText);
                 // Apply syntax highlighting
                 const tokens = tokenizeLine(content);
@@ -667,6 +670,7 @@ function generateSplitDiff() {
                     // Always use syntax colors regardless of line type
                     const tokenColor = getTokenColor(token.type, colors);
                     tokenText.fills = [{ type: 'SOLID', color: tokenColor }];
+                    tokenText.layoutGrow = 0;
                     codeContainer.appendChild(tokenText);
                 });
                 return codeContainer;
